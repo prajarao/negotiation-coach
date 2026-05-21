@@ -1275,8 +1275,9 @@ const TESTS = [
         return { pass: false, message: "src/App.jsx not found" };
       }
       const rootModal = code.includes("showPaywall") && code.includes("<PaywallModal />");
+      // canAccess gains optional third arg (e.g. proPlusMarketingInternBridge for marketing interns)
       const calcPaywall =
-        code.includes('canAccess(userPlan, "calculate")') &&
+        code.includes('canAccess(userPlan, "calculate"') &&
         code.includes("<PaywallModal />") &&
         code.includes("counterResult");
       const pass = rootModal && calcPaywall;
