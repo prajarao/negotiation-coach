@@ -10,12 +10,21 @@
  *     Events: user.created, user.updated
  *  2. Copy the Signing Secret into Vercel env as CLERK_WEBHOOK_SECRET
  *  3. Set SUPABASE_URL and SUPABASE_SERVICE_KEY in Vercel env
+ *
+ * Marketing interns (Pro, email-locked): optional env `MARKETING_INTERN_PRO_EMAILS`
+ * (comma-separated). See `./_marketing-intern-entitlement.js`.
  */
 
 import { Webhook } from "svix";
 import { clerkClient } from "@clerk/clerk-sdk-node";
 import { supabase } from "./_supabase.js";
 import { sendPlanConfirmationEmail } from "./_plan-confirmation-email.js";
+import {
+  applyMarketingInternPro,
+  isMarketingInternEmail,
+  revokeMarketingInternPro,
+  shouldSkipInternGrantBecausePaidPro,
+} from "./_marketing-intern-entitlement.js";
 
 export const config = { api: { bodyParser: false } };
 
@@ -81,37 +90,86 @@ export default async function handler(req, res) {
   if (type === "user.created") {
     const userId = data.id;
     const email = primaryEmailFromClerkUser(data);
+    const prevMeta = data.public_metadata || {};
+    const grantInternPro =
+      email &&
+      isMarketingInternEmail(email) &&
+      !shouldSkipInternGrantBecausePaidPro(prevMeta);
+
+    let welcomePlan = "free";
 
     try {
-      // 1. Set default plan in Clerk publicMetadata
-      await clerkClient.users.updateUserMetadata(userId, {
-        publicMetadata: {
-          plan: "free",
-          planExpiresAt: null,
-          expiresAt: null,
-          planActivatedAt: new Date().toISOString(),
-          sessionCount: 0,
-          emailCount: 0,
-        },
-      });
-
-      // 2. Insert row into Supabase users table
-      const { error } = await supabase.from("users").upsert(
-        {
-          clerk_id:        userId,
-          email:           email,
-          plan:            "free",
-          usage_count:     0,
-          student_offer_compare_count: 0,
-          plan_expires_at: null,
-        },
-        { onConflict: "clerk_id" }
-      );
-
-      if (error) {
-        console.error(`Supabase insert failed for ${userId}:`, error.message);
+      if (grantInternPro) {
+        const { applied } = await applyMarketingInternPro({
+          clerkId: userId,
+          email,
+          existingPublicMetadata: prevMeta,
+        });
+        if (applied) {
+          welcomePlan = "pro";
+          console.log(
+            `Marketing intern Pro granted on signup — ${userId} (${email})`
+          );
+        } else {
+          console.error(
+            `Marketing intern Pro grant failed — falling back to free for ${userId}`
+          );
+          await clerkClient.users.updateUserMetadata(userId, {
+            publicMetadata: {
+              plan: "free",
+              planExpiresAt: null,
+              expiresAt: null,
+              planActivatedAt: new Date().toISOString(),
+              sessionCount: 0,
+              emailCount: 0,
+            },
+          });
+          const { error } = await supabase.from("users").upsert(
+            {
+              clerk_id: userId,
+              email,
+              plan: "free",
+              usage_count: 0,
+              student_offer_compare_count: 0,
+              plan_expires_at: null,
+            },
+            { onConflict: "clerk_id" }
+          );
+          if (error) {
+            console.error(`Supabase insert failed for ${userId}:`, error.message);
+          }
+        }
       } else {
-        console.log(`New user ${userId} synced to Supabase with plan: free`);
+        // 1. Set default plan in Clerk publicMetadata
+        await clerkClient.users.updateUserMetadata(userId, {
+          publicMetadata: {
+            plan: "free",
+            planExpiresAt: null,
+            expiresAt: null,
+            planActivatedAt: new Date().toISOString(),
+            sessionCount: 0,
+            emailCount: 0,
+          },
+        });
+
+        // 2. Insert row into Supabase users table
+        const { error } = await supabase.from("users").upsert(
+          {
+            clerk_id:        userId,
+            email:           email,
+            plan:            "free",
+            usage_count:     0,
+            student_offer_compare_count: 0,
+            plan_expires_at: null,
+          },
+          { onConflict: "clerk_id" }
+        );
+
+        if (error) {
+          console.error(`Supabase insert failed for ${userId}:`, error.message);
+        } else {
+          console.log(`New user ${userId} synced to Supabase with plan: free`);
+        }
       }
 
       // Send welcome email (non-critical — don't fail user creation if email fails)
@@ -124,7 +182,7 @@ export default async function handler(req, res) {
           const welcomeResult = await sendPlanConfirmationEmail({
             userEmail: email,
             userName: data.first_name || data.username || null,
-            plan: "free",
+            plan: welcomePlan,
             checkoutSessionId: null,
           });
           if (!welcomeResult.ok) {
@@ -144,8 +202,51 @@ export default async function handler(req, res) {
   // ── user.updated ─────────────────────────────────────────────────────────────
   if (type === "user.updated") {
     const userId = data.id;
-    const plan   = data.public_metadata?.plan || "free";
     const email = primaryEmailFromClerkUser(data);
+    const prevMeta = data.public_metadata || {};
+
+    const grantInternPro =
+      email &&
+      isMarketingInternEmail(email) &&
+      !shouldSkipInternGrantBecausePaidPro(prevMeta);
+
+    if (grantInternPro) {
+      try {
+        const { applied } = await applyMarketingInternPro({
+          clerkId: userId,
+          email,
+          existingPublicMetadata: prevMeta,
+        });
+        if (applied) {
+          console.log(
+            `Marketing intern Pro refreshed — ${userId} (${email})`
+          );
+        }
+      } catch (err) {
+        console.error(`Marketing intern grant on user.updated: ${err.message}`);
+      }
+      return res.status(200).json({ received: true });
+    }
+
+    if (prevMeta.marketingInternPro) {
+      try {
+        const { revoked } = await revokeMarketingInternPro({
+          clerkId: userId,
+          email,
+          existingPublicMetadata: prevMeta,
+        });
+        if (revoked) {
+          console.log(
+            `Marketing intern Pro revoked — primary email no longer on allowlist (${userId})`
+          );
+        }
+      } catch (err) {
+        console.error(`Marketing intern revoke on user.updated: ${err.message}`);
+      }
+      return res.status(200).json({ received: true });
+    }
+
+    const plan   = data.public_metadata?.plan || "free";
     const planExpiresAt =
       data.public_metadata?.expiresAt
       ?? data.public_metadata?.planExpiresAt

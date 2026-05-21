@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OfferAdvisor — The ~$200K lifetime gap (illustrative infographic)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#060d1f;
+  --navy2:#0a1428;
+  --blue:#1d4ed8;
+  --blue-soft:#3b82f6;
+  --loss:#b91c1c;
+  --loss-bg:rgba(185,28,28,.12);
+  --win:#059669;
+  --win-bg:rgba(5,150,105,.12);
+  --gold:#fbbf24;
+  --text:#e8edf5;
+  --muted:#94a3b8;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Instrument Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--sans);
+  background:#020617;
+  color:var(--text);
+  min-height:100vh;
+  padding:24px 16px 48px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+}
+.hint{
+  max-width:920px;width:100%;
+  padding:12px 18px;border-radius:10px;
+  background:linear-gradient(135deg,var(--blue),#4338ca);
+  color:#fff;font-size:.82rem;font-weight:600;text-align:center;
+}
+@media print{.hint{display:none}}
+.board{
+  width:min(100%,1200px);
+  aspect-ratio:3/4;
+  max-height:none;
+  background:var(--navy);
+  border-radius:20px;
+  border:1px solid rgba(59,130,246,.25);
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 40px 100px rgba(0,0,0,.55);
+}
+.board::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -5%,rgba(29,78,216,.35),transparent 55%),
+    radial-gradient(ellipse 55% 40% at 100% 95%,rgba(5,150,105,.12),transparent 50%);
+}
+.inner{position:relative;z-index:1;height:100%;padding:clamp(28px,4vw,52px) clamp(24px,4vw,56px) 40px;display:flex;flex-direction:column;gap:clamp(14px,2.5vw,24px)}
+.kicker{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--serif);font-size:clamp(1.75rem,5vw,3.1rem);line-height:1.05;font-weight:400;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--blue-soft)}
+.hero-num{
+  font-family:var(--serif);
+  font-size:clamp(3rem,12vw,5.5rem);
+  line-height:1;
+  background:linear-gradient(135deg,#fecaca 0%,var(--gold) 45%,var(--text) 90%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  letter-spacing:-.04em;
+  margin:.15em 0 .1em;
+}
+.sub{font-size:clamp(.95rem,2.2vw,1.2rem);color:var(--muted);line-height:1.45;max-width:52ch;font-weight:500}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px);flex:1;min-height:0;margin-top:8px}
+.panel{
+  border-radius:14px;padding:clamp(16px,2.5vw,24px);
+  display:flex;flex-direction:column;gap:12px;
+  border:1px solid rgba(148,163,184,.2);
+}
+.panel.loss{background:var(--loss-bg);border-color:rgba(248,113,113,.25)}
+.panel.win{background:var(--win-bg);border-color:rgba(52,211,153,.25)}
+.panel h2{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.panel.loss h2{color:#fca5a5}
+.panel.win h2{color:#6ee7b7}
+.panel .big{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.35rem);line-height:1.1}
+.panel .note{font-size:.78rem;color:var(--muted);line-height:1.5}
+.bar-wrap{margin-top:auto;padding-top:14px}
+.bar-label{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+.bar-track{height:14px;border-radius:8px;background:rgba(15,23,42,.8);overflow:hidden;border:1px solid rgba(148,163,184,.15)}
+.bar-fill{height:100%;border-radius:7px;transition:width .4s ease}
+.bar-fill.loss{width:78%;background:linear-gradient(90deg,#7f1d1d,#dc2626);}
+.bar-fill.win{width:100%;background:linear-gradient(90deg,#047857,var(--win));}
+.delta{
+  text-align:center;margin-top:12px;padding:14px 18px;border-radius:12px;
+  background:rgba(29,78,216,.15);border:1px solid rgba(147,197,253,.25);
+  font-size:clamp(.9rem,2vw,1.05rem);font-weight:600;color:var(--text);line-height:1.4;
+}
+.delta span{color:var(--gold)}
+.foot{
+  font-size:.65rem;color:var(--muted);line-height:1.55;
+  margin-top:auto;padding-top:16px;border-top:1px solid rgba(59,130,246,.15);
+}
+.logo{color:var(--muted);font-weight:600;font-size:.74rem}
+.logo strong{color:var(--blue-soft)}
+@media print{
+  body{padding:0;background:#fff}
+  .board{box-shadow:none;border-radius:0;max-width:none;width:1200px;height:1600px;page-break-after:always}
+}
+</style>
+</head>
+<body>
+
+<p class="hint">Export: <strong>Print → Save as PDF</strong> or screenshot the card below · Enable <strong>Background graphics</strong> · Artboard 1200×1600 (3:4)</p>
+
+<article class="board" aria-label="Infographic: lifetime earnings gap negotiation">
+  <div class="inner">
+    <p class="kicker">OfferAdvisor · Education only</p>
+    <h1>The <em>lifetime</em> gap when you skip the negotiation</h1>
+    <p class="hero-num">~$200K+</p>
+    <p class="sub">
+      Illustrative cumulative difference through your career — not taxes, bonuses, equity, or job moves.
+      Same role arc; one path accepts the first anchor, the path on the right secures a stronger starting point that compounds with typical raises.
+    </p>
+
+    <div class="split">
+      <div class="panel loss">
+        <h2>First offer accepted</h2>
+        <p class="big">Weaker anchor × years of merit</p>
+        <p class="note">Pressure to respond fast, optimism about future “catch-up,” and fear of seeming difficult — all quietly cap your curve.</p>
+        <div class="bar-wrap">
+          <div class="bar-label"><span>Lifetime trajectory</span><span>Baseline</span></div>
+          <div class="bar-track"><div class="bar-fill loss" aria-hidden="true"></div></div>
+        </div>
+      </div>
+      <div class="panel win">
+        <h2>Successful negotiation</h2>
+        <p class="big">Stronger anchor · same discipline</p>
+        <p class="note">One prepared conversation can reset the comp curve. Market context + calm language keeps relationships intact.</p>
+        <div class="bar-wrap">
+          <div class="bar-label"><span>Lifetime trajectory</span><span>Negotiated entry</span></div>
+          <div class="bar-track"><div class="bar-fill win" aria-hidden="true"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="delta">
+      Typical lifetime delta in models like this lands in the <span>low six figures to $200K+</span>
+      versus leaving the opening number uncontested — <strong>before</strong> accounting for promotions, refresher equity, or role changes.
+    </div>
+
+    <div class="foot">
+      <p class="logo"><strong style="color:var(--text)">offeradvisor.ai</strong> — coaching prep, benchmarks, scripts. Not individualized financial advice.</p>
+      <p style="margin-top:10px">
+        Figures are hypothetical and simplified for teaching. Real outcomes vary by geography, tenure, merit cycles,
+        inflation, switching jobs, and total reward design. Discuss material decisions with licensed professionals where appropriate.
+      </p>
+    </div>
+  </div>
+</article>
+
+</body>
+</html>

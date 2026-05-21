@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OfferAdvisor — Career Builder carousel (LinkedIn)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  font-size:125%;
+  --navy:#060d1f;
+  --navy2:#0a1428;
+  --blue:#1d4ed8;
+  --blue-light:#93c5fd;
+  --teal:#0f766e;
+  --teal-bright:#5eead4;
+  --gold:#f59e0b;
+  --text:#e8edf5;
+  --muted:#8899b4;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Instrument Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:#020617;color:var(--text);line-height:1.5}
+.print-hint{
+  padding:14px 20px;background:linear-gradient(135deg,var(--blue),#4338ca);
+  color:#fff;text-align:center;font-size:.88rem;font-weight:600;
+}
+.print-hint code{font-size:.82rem;background:rgba(0,0,0,.2);padding:2px 8px;border-radius:6px}
+@media print{
+  .print-hint{display:none!important}
+  body{background:#fff}
+}
+.slide-wrap{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 16px 48px}
+.slide{
+  width:1080px;height:1350px;flex-shrink:0;
+  background:var(--navy);
+  border-radius:16px;border:1px solid rgba(59,130,246,.22);
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 40px 80px rgba(0,0,0,.45);
+}
+.slide::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -12%,rgba(29,78,216,.35),transparent 55%),
+    radial-gradient(ellipse 60% 45% at 100% 100%,rgba(13,148,136,.14),transparent 45%);
+  pointer-events:none;
+}
+.slide-inner{position:relative;z-index:1;height:100%;min-height:0;padding:40px 36px 36px;display:flex;flex-direction:column}
+.marketing-kicker{
+  font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;
+}
+.slide-num{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);opacity:.85;margin-bottom:12px}
+.slide h1{
+  font-family:var(--serif);font-size:3.85rem;line-height:1.04;letter-spacing:-.03em;color:var(--text);font-weight:400;
+}
+.slide h1.sm{font-size:3.35rem}
+.slide h1 em{font-style:italic;color:var(--blue-light)}
+.slide .sub{font-size:1.45rem;color:var(--muted);margin-top:16px;line-height:1.42;font-weight:500;max-width:48ch}
+.slide .strip{margin-top:auto;padding-top:22px;font-size:1.1rem;line-height:1.35;color:var(--teal-bright);font-weight:600;border-top:1px solid rgba(59,130,246,.18)}
+.slide ul{margin-top:20px;list-style:none;display:flex;flex-direction:column;gap:20px;flex:0 1 auto}
+.slide li{
+  font-size:1.35rem;color:var(--muted);padding-left:30px;position:relative;line-height:1.42;
+}
+.slide li::before{
+  content:"";position:absolute;left:0;top:.52em;width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,var(--blue),var(--teal))
+}
+.slide li strong{color:var(--text);font-weight:600}
+.stars{color:var(--gold);letter-spacing:4px;font-size:1.28rem;margin-top:16px}
+.logo-corner{
+  position:absolute;top:32px;right:34px;width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(145deg,var(--blue),#4338ca);display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1rem;color:#fff;font-family:var(--sans);border:2px solid rgba(255,255,255,.15);z-index:4
+}
+.flow-steps{display:flex;flex-direction:column;gap:14px;margin-top:18px;flex:0 1 auto;max-width:52ch}
+.flow-step{
+  display:flex;gap:14px;align-items:flex-start;
+  font-size:1.12rem;color:var(--muted);line-height:1.42;
+}
+.flow-step .n{
+  flex-shrink:0;width:36px;height:36px;border-radius:10px;background:rgba(29,78,216,.28);border:1px solid rgba(59,130,246,.45);
+  color:var(--blue-light);font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;
+}
+.flow-step strong{color:var(--text)}
+.disclaimer{font-size:.82rem;color:var(--muted);margin-top:18px;line-height:1.45;padding:12px 14px;border-radius:10px;border:1px dashed rgba(148,163,184,.35);max-width:52ch}
+.acronym-line{font-size:1.02rem;color:var(--muted);margin-top:14px;line-height:1.5;max-width:54ch}
+
+@media print{
+  body{padding:0;background:#fff}
+  .slide-wrap{padding:0;gap:0}
+  .slide{
+    border-radius:0;border:none;box-shadow:none;width:1080px;height:1350px;
+    page-break-after:always;break-after:page;margin:0 auto;
+  }
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+@media(max-width:1120px){
+  .slide{width:min(1080px,100%);height:auto;min-height:auto}
+  .slide-inner{min-height:720px}
+}
+</style>
+</head>
+<body>
+<p class="print-hint">Export for LinkedIn: <strong>Print → Save as PDF</strong> · Enable <strong>Background graphics</strong> · Margins <strong>none</strong>.</p>
+
+<div class="slide-wrap">
+
+<!-- 1 -->
+<section class="slide" aria-label="Slide 1">
+  <div class="logo-corner">OA</div>
+  <div class="slide-inner">
+    <div class="marketing-kicker">BRIDGE for students · Career clarity</div>
+    <p class="slide-num">OfferAdvisor</p>
+    <h1>Career Builder</h1>
+    <p class="sub">Turn <strong>“What should I do with my career?”</strong> into a plan you can act on — built for students and new grads.</p>
+    <p class="sub" style="margin-top:20px;max-width:48ch">Reflection + path ideas + coach follow-through — in one workspace.</p>
+    <div class="strip">Inside BRIDGE — Career Blueprint + Career path explorer</div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" aria-label="Slide 2">
+  <div class="slide-inner">
+    <div class="marketing-kicker">The gap</div>
+    <h1 class="sm">Generic advice<br><em>isn’t a strategy</em></h1>
+    <p class="sub">Most early-career tools are one-off quizzes or viral salary posts. You still need <strong>clarity on fit</strong>, <strong>credible path threads</strong>, and language you can use with mentors or hiring managers.</p>
+    <ul>
+      <li>Hard to get <strong>structured</strong> reflection without fluff.</li>
+      <li>Hard to connect your <strong>story</strong> to plausible paths.</li>
+      <li>You need a next step you can do <strong>tonight</strong> — not theory.</li>
+    </ul>
+    <div class="strip">Career Builder = snapshot + exploration + coach (same AI, early-career framing)</div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" aria-label="Slide 3">
+  <div class="slide-inner">
+    <div class="marketing-kicker">Piece 1</div>
+    <p class="slide-num">Career Blueprint</p>
+    <h1 class="sm">A readable snapshot<br><em>of how you work</em></h1>
+    <p class="sub">Short, exploratory prompts produce a <strong>Blueprint readout</strong> — a lens on priorities and work style you can <strong>discuss with the coach</strong> (exploratory only; not a clinical or licensed assessment).</p>
+    <ul>
+      <li>Good when you need <strong>language</strong> for “what matters to me.”</li>
+      <li>Pairs naturally with mentoring and interview prep.</li>
+    </ul>
+    <p class="disclaimer">Career Blueprint uses original prompts — not a third-party psychological inventory. Interpret as self-reflection, not diagnosis.</p>
+    <div class="strip">Start with Blueprint when “who am I showing up as?” is the question</div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" aria-label="Slide 4">
+  <div class="slide-inner">
+    <div class="marketing-kicker">Piece 2</div>
+    <p class="slide-num">Career path explorer</p>
+    <h1 class="sm">Paths that start<br><em>from your story</em></h1>
+    <p class="sub">You bring <strong>major/focus</strong>, <strong>projects</strong>, collaboration style, constraints, and risk posture. You get <strong>structured path ideas</strong> tied to what you actually said — not generic role labels.</p>
+    <ul>
+      <li>Grounded in <strong>your inputs</strong>, not boilerplate archetypes.</li>
+      <li>Use it to <strong>pressure-test</strong> early career moves before you commit.</li>
+    </ul>
+    <div class="strip">Use path explorer when “what routes fit me?” is the question</div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" aria-label="Slide 5">
+  <div class="slide-inner">
+    <div class="marketing-kicker">How it fits together</div>
+    <p class="slide-num">Simple flow</p>
+    <h1 class="sm">From insight<br><em>to next step</em></h1>
+    <p class="sub">Same negotiation coach professionals use — routed for <strong>early career</strong> inside BRIDGE.</p>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <span class="n">1</span>
+        <span>Open <strong>BRIDGE for Students</strong> in the app.</span>
+      </div>
+      <div class="flow-step">
+        <span class="n">2</span>
+        <span>Run <strong>Career Blueprint</strong> for a snapshot of how you like to work and decide.</span>
+      </div>
+      <div class="flow-step">
+        <span class="n">3</span>
+        <span>Run <strong>Career path explorer</strong> for path threads from your background.</span>
+      </div>
+      <div class="flow-step">
+        <span class="n">4</span>
+        <span>Tap <strong>Discuss with coach</strong> — questions to ask, how to position yourself, what to validate next.</span>
+      </div>
+    </div>
+    <div class="strip">Blueprint + paths + coach = Career Builder</div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" aria-label="Slide 6">
+  <div class="logo-corner">OA</div>
+  <div class="slide-inner">
+    <div class="marketing-kicker">Who it’s for · CTA</div>
+    <h1 class="sm">Interns, final-years,<br><em>new grads</em></h1>
+    <p class="sub">Plus career centers that want one workspace where students can <strong>reflect</strong>, <strong>explore</strong>, and <strong>follow up</strong> — not bounce between silos.</p>
+    <p class="acronym-line"><strong>BRIDGE</strong> — <strong>B</strong>uild, <strong>R</strong>esearch, <strong>I</strong>mprove, <strong>D</strong>evelop, <strong>G</strong>ain &amp; <strong>E</strong>xecute — maps the move from campus to first role.</p>
+    <p class="sub" style="margin-top:22px"><strong>Try it:</strong> OfferAdvisor → <strong>BRIDGE for Students</strong> → Career Blueprint &amp; Career path explorer.</p>
+    <div class="strip">offeradvisor.ai · Student &amp; new-grad workspace</div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

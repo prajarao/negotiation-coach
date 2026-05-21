@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OfferAdvisor — BRIDGE launch carousel (LinkedIn)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  /* +4px vs 16px UA (20px root) — stronger LinkedIn readability; scales rem type */
+  font-size:125%;
+  --navy:#060d1f;
+  --navy2:#0a1428;
+  --blue:#1d4ed8;
+  --blue-light:#93c5fd;
+  --teal:#0f766e;
+  --teal-bright:#5eead4;
+  --gold:#f59e0b;
+  --text:#e8edf5;
+  --muted:#8899b4;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Instrument Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:#020617;color:var(--text);line-height:1.5}
+.print-hint{
+  padding:14px 20px;background:linear-gradient(135deg,var(--blue),#4338ca);
+  color:#fff;text-align:center;font-size:.88rem;font-weight:600;
+}
+.print-hint code{font-size:.82rem;background:rgba(0,0,0,.2);padding:2px 8px;border-radius:6px}
+@media print{
+  .print-hint{display:none!important}
+  body{background:#fff}
+}
+.slide-wrap{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 16px 48px}
+.slide{
+  width:1080px;height:1350px;flex-shrink:0;
+  background:var(--navy);
+  border-radius:16px;border:1px solid rgba(59,130,246,.22);
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 40px 80px rgba(0,0,0,.45);
+}
+.slide::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -12%,rgba(29,78,216,.35),transparent 55%),
+    radial-gradient(ellipse 60% 45% at 100% 100%,rgba(13,148,136,.14),transparent 45%);
+  pointer-events:none;
+}
+.slide-inner{position:relative;z-index:1;height:100%;min-height:0;padding:40px 36px 36px;display:flex;flex-direction:column}
+.marketing-kicker{
+  font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;
+}
+.slide-num{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);opacity:.85;margin-bottom:12px}
+.slide h1{
+  font-family:var(--serif);font-size:3.85rem;line-height:1.04;letter-spacing:-.03em;color:var(--text);font-weight:400;
+}
+.slide h1.sm{font-size:3.35rem}
+.slide h1 em{font-style:italic;color:var(--blue-light)}
+.slide .sub{font-size:1.45rem;color:var(--muted);margin-top:16px;line-height:1.42;font-weight:500;max-width:48ch}
+.slide .strip{margin-top:auto;padding-top:22px;font-size:1.1rem;line-height:1.35;color:var(--teal-bright);font-weight:600;border-top:1px solid rgba(59,130,246,.18)}
+.slide ul{margin-top:20px;list-style:none;display:flex;flex-direction:column;gap:20px;flex:0 1 auto}
+.slide li{
+  font-size:1.35rem;color:var(--muted);padding-left:30px;position:relative;line-height:1.42;
+}
+.slide li::before{
+  content:"";position:absolute;left:0;top:.52em;width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,var(--blue),var(--teal))
+}
+.slide li strong{color:var(--text);font-weight:600}
+.stars{color:var(--gold);letter-spacing:4px;font-size:1.28rem;margin-top:16px}
+
+/* Screenshot frames: drop PNGs into public/carousel-assets/ — same basename — or rely on CSS mock below */
+.shot-frame{
+  margin-top:16px;border-radius:14px;border:1px solid rgba(93,164,253,.38);
+  overflow:hidden;background:var(--navy2);position:relative;
+  box-shadow:
+    inset 0 1px 0 rgba(147,197,253,.12),
+    0 22px 50px rgba(0,0,0,.38);
+}
+.shot-frame.tall{flex:1 1 0;min-height:420px;max-height:none;display:flex;flex-direction:column}
+/* Real screenshots: mat + halo using carousel navy / blues; light UI reads as intentional */
+.shot-chrome{
+  position:absolute;inset:0;z-index:3;display:flex;flex-direction:row;justify-content:center;align-items:stretch;
+  padding:14px 16px 18px;min-height:0;overflow:hidden;border-radius:inherit;
+  background:
+    radial-gradient(ellipse 92% 58% at 50% -8%,rgba(29,78,216,.34),transparent 56%),
+    radial-gradient(ellipse 72% 48% at 100% 102%,rgba(15,118,110,.16),transparent 48%),
+    linear-gradient(168deg,var(--navy2) 0%,var(--navy) 100%);
+}
+.shot-chrome .shot-real{
+  position:relative;display:block;align-self:stretch;width:auto;max-width:100%;height:100%;min-height:0;margin:0 auto;
+  object-fit:contain;object-position:center top;border-radius:10px;background:rgba(248,251,252,.06);
+  box-shadow:
+    0 24px 56px rgba(0,0,0,.52),
+    0 0 0 1px rgba(147,197,253,.42),
+    0 0 48px rgba(29,78,216,.28);
+}
+
+.shot-caption{font-size:.88rem;color:var(--muted);margin-top:12px;text-align:center;font-weight:500}
+@media print{.shot-caption{display:none!important}}
+.mock-browser-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:rgba(15,23,42,.92);border-bottom:1px solid rgba(148,163,184,.15)}
+.mock-browser-bar .d{width:10px;height:10px;border-radius:50%}
+.mock-browser-bar .url{flex:1;text-align:center;font-family:ui-monospace,monospace;font-size:.82rem;color:var(--muted)}
+.mock-body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column;gap:14px}
+
+.mock-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.mock-tab{font-size:.72rem;padding:8px 14px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.2);color:var(--muted);font-weight:600}
+.mock-tab.on{background:rgba(37,99,235,.22);border-color:rgba(59,130,246,.45);color:var(--blue-light)}
+.mock-tab.teal-active{background:rgba(13,148,136,.22);border-color:rgba(45,212,191,.4);color:var(--teal-bright)}
+
+.mock-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.mock-chip{font-size:.72rem;padding:7px 13px;border-radius:999px;border:1px solid rgba(59,130,246,.35);background:rgba(37,99,235,.12);color:var(--blue-light);font-weight:700}
+
+.mock-about{font-size:.74rem;color:var(--muted);padding:10px 12px;border-radius:8px;border:1px dashed rgba(148,163,184,.35);margin-top:4px}
+
+.mock-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.mock-stat{background:rgba(15,23,42,.65);border:1px solid rgba(148,163,184,.15);border-radius:10px;padding:14px;text-align:center}
+.mock-stat .v{font-family:var(--serif);font-size:1.35rem;color:var(--text)}
+.mock-stat .k{font-size:.68rem;color:var(--muted);margin-top:4px}
+
+.mock-chat{border-radius:10px;padding:12px 14px;background:rgba(29,78,216,.12);border:1px solid rgba(59,130,246,.22);font-size:.78rem;color:var(--muted);line-height:1.45}
+.mock-chat strong{color:var(--text)}
+
+.mock-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.mock-offer{border-radius:10px;padding:14px;background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.18)}
+.mock-offer .lab{font-size:.65rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-bright);font-weight:700;margin-bottom:8px}
+.mock-offer .amt{font-family:var(--serif);font-size:1.25rem;color:var(--text)}
+
+.mock-hero-mini{display:flex;gap:14px;align-items:flex-start;margin-top:8px}
+.mock-hero-mini .copy h3{font-family:var(--serif);font-size:1.15rem;color:var(--text);line-height:1.15;margin-bottom:8px}
+.mock-hero-mini .copy p{font-size:.76rem;color:var(--muted);line-height:1.45}
+.mock-cta-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.mock-btn{font-size:.74rem;font-weight:700;padding:11px 18px;border-radius:10px;border:none;background:var(--blue);color:#fff}
+.mock-btn.outline{background:transparent;border:1px solid rgba(148,163,184,.35);color:var(--muted)}
+.mock-phone{border-radius:14px;padding:14px;background:rgba(29,78,216,.08);border:1px solid rgba(59,130,246,.25);min-width:160px;font-size:.72rem;color:var(--muted);text-align:center}
+.mock-phone .ph-val{font-family:var(--serif);font-size:1.45rem;color:var(--gold);margin-top:6px}
+
+.mock-feat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.mock-feat{border-radius:10px;padding:14px 12px;background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.14);font-size:.72rem;color:var(--muted);min-height:92px;line-height:1.35}
+.mock-feat b{display:block;color:var(--text);font-size:.8rem;margin-bottom:6px;font-weight:700}
+.mock-carousel-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;font-size:.78rem;color:var(--muted);font-weight:600}
+
+.logo-corner{
+  position:absolute;top:32px;right:34px;width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(145deg,var(--blue),#4338ca);display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1rem;color:#fff;font-family:var(--sans);border:2px solid rgba(255,255,255,.15);z-index:4
+}
+.cta-row{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;gap:14px}
+.cta-btn{display:inline-flex;padding:22px 40px;border-radius:12px;background:var(--blue);color:#fff;font-size:1.38rem;font-weight:700;text-decoration:none;font-family:inherit;border:none;width:fit-content}
+.footer-mini{font-size:1.02rem;color:var(--muted);margin-top:0;line-height:1.45}
+
+@media print{
+  body{padding:0;background:#fff}
+  .slide-wrap{padding:0;gap:0}
+  .slide{
+    border-radius:0;border:none;box-shadow:none;width:1080px;height:1350px;
+    page-break-after:always;break-after:page;margin:0 auto;
+  }
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+@media(max-width:1120px){
+  .slide{width:min(1080px,100%);height:auto;min-height:auto}
+  .slide-inner{min-height:720px}
+}
+</style>
+</head>
+<body>
+<p class="print-hint">Export for LinkedIn: <strong>Print → Save as PDF</strong> · Enable <strong>Background graphics</strong> · Margins <strong>none</strong>. Replace mocks with real PNGs in <code>public/carousel-assets/</code> (see <code>docs/linkedin-shipped-carousel.md</code>).</p>
+
+<div class="slide-wrap">
+
+<!-- 1 -->
+<section class="slide" aria-label="Slide 1">
+  <div class="logo-corner">OA</div>
+  <div class="slide-inner">
+    <div class="marketing-kicker">Shipped today · Student GTM</div>
+    <p class="slide-num">OfferAdvisor</p>
+    <h1>Introducing<br><em>BRIDGE</em></h1>
+    <p class="sub">The workspace we wish we’d had on our <strong>first offer</strong> — benchmarks, comparisons, and campus-friendly paths without drowning in jargon.</p>
+    <div class="stars">★★★★★</div>
+    <p class="sub" style="margin-top:22px;max-width:46ch;">Swipe through what’s live — built for interns, new grads, and anyone negotiating early-career comp.</p>
+    <div class="strip">Confidence before you sign · Built for short attention spans · Ready to share</div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" aria-label="Slide 2">
+  <div class="slide-inner">
+    <div class="marketing-kicker">The pain point</div>
+    <h1 class="sm">Your first offer shouldn’t<br><em>feel like a blindfold</em></h1>
+    <p class="sub">Between excitement and anxiety, most early-career candidates never see <strong>clean market context</strong> — or a calm way to compare two paths.</p>
+    <ul>
+      <li>Hard to know if numbers are <strong>fair</strong>, not just “exciting.”</li>
+      <li>Campus timelines reward speed — not necessarily <strong>clarity</strong>.</li>
+      <li>Career centers want partners students can actually <strong>use tonight</strong>.</li>
+    </ul>
+    <div class="strip">BRIDGE exists to shorten the distance between offer letter → informed decision</div>
+  </div>
+</section>
+
+<!-- 3 BRIDGE workspace mock -->
+<section class="slide" aria-label="Slide 3">
+  <div class="slide-inner">
+    <div class="marketing-kicker">New today · Product</div>
+    <p class="slide-num">Meet BRIDGE</p>
+    <h1 class="sm">One tab.<br><em>Everything student-first.</em></h1>
+    <div class="shot-frame tall">
+      <div class="shot-chrome">
+        <img class="shot-real" src="carousel-assets/slide-03-bridge-tab.PNG" alt="BRIDGE students workspace screenshot" width="1080" height="640"
+             onerror="this.style.display='none';var w=this.closest('.shot-chrome');if(w)w.style.display='none';"/>
+      </div>
+      <div class="mock-body" style="position:relative;z-index:1">
+        <div class="mock-browser-bar">
+          <span class="d" style="background:#ef4444"></span><span class="d" style="background:#f59e0b"></span><span class="d" style="background:#22c55e"></span>
+          <span class="url">offeradvisor.ai/app · BRIDGE for Students</span>
+        </div>
+        <div style="padding:16px 18px 20px">
+          <div class="mock-tabs">
+            <span class="mock-tab">Share offer</span>
+            <span class="mock-tab teal-active">BRIDGE for Students</span>
+            <span class="mock-tab">Benchmark</span>
+          </div>
+          <p style="font-family:var(--serif);font-size:1.05rem;color:var(--text);margin-top:16px">BRIDGE for Students</p>
+          <p style="font-size:.74rem;color:var(--muted);margin-top:6px;line-height:1.45">Benchmark pay · compare offers · explore paths · campus access when your school partners with us.</p>
+          <div class="mock-chips">
+            <span class="mock-chip">Internship offer</span>
+            <span class="mock-chip">New grad offer</span>
+            <span class="mock-chip">Early career</span>
+          </div>
+          <div class="mock-about">About BRIDGE — tap for the full story ▾</div>
+        </div>
+      </div>
+    </div>
+    <p class="shot-caption">Optional: extend with PNG — <code>carousel-assets/slide-03-bridge-tab.PNG</code> (or lowercase <code>.png</code>) </p>
+    <div class="strip">Designed so students land on action — not walls of text</div>
+  </div>
+</section>
+
+<!-- 4 Benchmark mock -->
+<section class="slide" aria-label="Slide 4">
+  <div class="slide-inner">
+    <div class="marketing-kicker">Inside BRIDGE</div>
+    <p class="slide-num">Market clarity</p>
+    <h1 class="sm">See where you<br><em>actually stack</em></h1>
+    <div class="shot-frame tall">
+      <div class="shot-chrome">
+        <img class="shot-real" src="carousel-assets/slide-04-benchmark.png" alt="" width="1080" height="640"
+             onerror="this.style.display='none';var w=this.closest('.shot-chrome');if(w)w.style.display='none';"/>
+      </div>
+      <div class="mock-body" style="position:relative;z-index:1;padding-top:0">
+        <div class="mock-browser-bar">
+          <span class="d" style="background:#ef4444"></span><span class="d" style="background:#f59e0b"></span><span class="d" style="background:#22c55e"></span>
+          <span class="url">Offers &amp; pay · Market benchmark</span>
+        </div>
+        <div style="padding:18px">
+          <div class="mock-stats">
+            <div class="mock-stat"><div class="v" style="color:#f59e0b">$95K</div><div class="k">Their offer</div></div>
+            <div class="mock-stat"><div class="v" style="color:#3b82f6">$112K</div><div class="k">Market median</div></div>
+            <div class="mock-stat"><div class="v" style="color:#34d399">Strong</div><div class="k">Leverage read</div></div>
+          </div>
+          <div class="mock-chat"><strong>Student cohort · NYC.</strong> Your numbers sit below typical mid-market bands — here’s how to discuss flexibility without sounding adversarial.</div>
+        </div>
+      </div>
+    </div>
+    <p class="shot-caption">Illustrative UI mock · Swap in <code>slide-04-benchmark.png</code> from your environment</p>
+    <div class="strip">Ground students with context — before emotions drive the reply email</div>
+  </div>
+</section>
+
+<!-- 5 Compare mock -->
+<section class="slide" aria-label="Slide 5">
+  <div class="slide-inner">
+    <div class="marketing-kicker">Inside BRIDGE</div>
+    <p class="slide-num">Two paths</p>
+    <h1 class="sm">Pick with<br><em>both cards face-up</em></h1>
+    <div class="shot-frame tall">
+      <div class="shot-chrome">
+        <img class="shot-real" src="carousel-assets/slide-05-compare.png" alt="" width="1080" height="640"
+             onerror="this.style.display='none';var w=this.closest('.shot-chrome');if(w)w.style.display='none';"/>
+      </div>
+      <div class="mock-body" style="position:relative;z-index:1;padding-top:0">
+        <div class="mock-browser-bar">
+          <span class="url">Compare offers · Side by side</span>
+        </div>
+        <div style="padding:18px">
+          <div class="mock-compare">
+            <div class="mock-offer">
+              <div class="lab">Offer A · Growth role</div>
+              <div class="amt">$102K base</div>
+              <div style="font-size:.72rem;color:var(--muted);margin-top:10px;line-height:1.35">Learning curve · hybrid · signing flexibility</div>
+            </div>
+            <div class="mock-offer">
+              <div class="lab">Offer B · Brand name</div>
+              <div class="amt">$98K base</div>
+              <div style="font-size:.72rem;color:var(--muted);margin-top:10px;line-height:1.35">Prestige · slower promo clock · metro stipend</div>
+            </div>
+          </div>
+          <div class="mock-chat" style="margin-top:14px"><strong>Coach strip.</strong> Let’s weigh cash vs trajectory — here’s language that keeps relationships intact.</div>
+        </div>
+      </div>
+    </div>
+    <p class="shot-caption">Optional screenshot · <code>slide-05-compare.png</code></p>
+    <div class="strip">Comparison coaching — not spreadsheet theater</div>
+  </div>
+</section>
+
+<!-- 6 Homepage / acquisition -->
+<section class="slide" aria-label="Slide 6">
+  <div class="slide-inner">
+    <div class="marketing-kicker">Acquisition</div>
+    <p class="slide-num">Homepage</p>
+    <h1 class="sm">Creative &amp; landing<br><em>built for scroll culture</em></h1>
+    <div class="shot-frame tall">
+      <div class="shot-chrome">
+        <img class="shot-real" src="carousel-assets/slide-06-homepage.png" alt="" width="1080" height="640"
+             onerror="this.style.display='none';var w=this.closest('.shot-chrome');if(w)w.style.display='none';"/>
+      </div>
+      <div class="mock-body" style="position:relative;z-index:1;padding-top:0">
+        <div class="mock-browser-bar"><span class="url">offeradvisor.ai · Student hero</span></div>
+        <div style="padding:18px">
+          <div class="mock-hero-mini">
+            <div class="copy">
+              <h3>See where your offer actually stacks</h3>
+              <p>Official-style bands · compare paths · try free fast — BRIDGE opens with one tap from campaigns.</p>
+              <div class="mock-cta-row">
+                <span class="mock-btn">Try free — BRIDGE</span>
+                <span class="mock-btn outline">Professionals</span>
+              </div>
+            </div>
+            <div class="mock-phone">
+              <div style="font-weight:700;color:var(--blue-light)">Instant hook</div>
+              <div class="ph-val">5s</div>
+              <div>to understand the promise</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="shot-caption">Drop your hero screenshot · <code>slide-06-homepage.png</code></p>
+    <div class="strip">Paid social &amp; campus QR codes finally land on a page that respects attention</div>
+  </div>
+</section>
+
+<!-- 7 Features carousel marketing -->
+<section class="slide" aria-label="Slide 7">
+  <div class="slide-inner">
+    <div class="marketing-kicker">Storytelling</div>
+    <p class="slide-num">Features carousel</p>
+    <h1 class="sm">Eight proof points,<br><em>three at a time</em></h1>
+    <div class="shot-frame tall">
+      <div class="shot-chrome">
+        <img class="shot-real" src="carousel-assets/slide-07-features.png" alt="" width="1080" height="640"
+             onerror="this.style.display='none';var w=this.closest('.shot-chrome');if(w)w.style.display='none';"/>
+      </div>
+      <div class="mock-body" style="position:relative;z-index:1;padding-top:0">
+        <div class="mock-browser-bar"><span class="url">offeradvisor.ai · Features</span></div>
+        <div style="padding:18px">
+          <div class="mock-feat-row">
+            <div class="mock-feat"><b>Real benchmarks</b>BLS-style grounding — trust-building copy for skeptics.</div>
+            <div class="mock-feat"><b>Role-play</b>Practice lines before the recruiter call.</div>
+            <div class="mock-feat"><b>BRIDGE workspace</b>Student-native flows — not a resized “pro” sheet.</div>
+          </div>
+          <div class="mock-carousel-nav"><span>← Prev</span><span style="color:var(--blue-light)">● ● ○</span><span>Next →</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="shot-caption"><code>slide-07-features.png</code></p>
+    <div class="strip">Lets donors, partners, and prospects skim fast — without flattening nuance</div>
+  </div>
+</section>
+
+<!-- 8 Partners / trust — analytics replaced -->
+<section class="slide" aria-label="Slide 8">
+  <div class="slide-inner">
+    <div class="marketing-kicker">Partnerships</div>
+    <p class="slide-num">Campuses &amp; teams</p>
+    <h1 class="sm">Built alongside<br><em>career realities</em></h1>
+    <p class="sub">Whether you’re scaling orientation workshops or sponsoring a cohort — BRIDGE gives students <strong>a sanctioned starting point</strong> that still feels modern.</p>
+    <ul>
+      <li><strong>Invite-ready storytelling</strong> — homepage &amp; BRIDGE speak the same language.</li>
+      <li><strong>Campus pathways</strong> — verification flows when schools partner.</li>
+      <li><strong>Growth-ready</strong> — landing analytics foundation behind the scenes so we optimize what students actually click.</li>
+    </ul>
+    <div class="stars">★★★★★</div>
+    <div class="strip">Ask us about cohort pilots · Invite codes · Career-center bundles</div>
+  </div>
+</section>
+
+<!-- 9 CTA -->
+<section class="slide" aria-label="Slide 9">
+  <div class="logo-corner">OA</div>
+  <div class="slide-inner">
+    <div class="marketing-kicker">Try BRIDGE today</div>
+    <p class="slide-num">Call to action</p>
+    <h1 class="sm">Send this to<br><em>every nervous grad</em></h1>
+    <p class="sub">Benchmark · compare · rehearse — student-first entry stays one bookmark away.</p>
+    <div class="cta-row">
+      <span class="cta-btn">offeradvisor.ai/students</span>
+      <p class="footer-mini">Main site · <strong>offeradvisor.ai</strong></p>
+      <p class="footer-mini">Comment “BRIDGE” if you want the deck PDF · DM for campus pilots.</p>
+    </div>
+    <div class="strip">OfferAdvisor · Negotiation coaching that respects how students actually decide</div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

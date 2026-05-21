@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>OfferAdvisor — Students & Universities Sales One-Pager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #08112B;
+  --blue:    #1E4FD8;
+  --blue2:   #2563EB;
+  --sky:     #EFF6FF;
+  --teal:    #0D9488;
+  --teal2:   #0F766E;
+  --teal-bg: #F0FDFA;
+  --muted:   #64748B;
+  --border:  #E2E8F0;
+  --paper:   #FFFFFF;
+  --gold:    #F59E0B;
+  --ink:     #0F172A;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #F1F5F9;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ── PAGE ─────────────────────────────────── */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 10mm auto;
+  background: var(--paper);
+  box-shadow: 0 12px 48px rgba(8,17,43,.10);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HERO HEADER ─────────────────────────── */
+.hero {
+  background: var(--navy);
+  padding: 28px 32px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  background: rgba(30,79,216,.35);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; right: 140px;
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  background: rgba(13,148,136,.25);
+}
+
+.hero-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-left { flex: 1; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(30,79,216,.35);
+  border: 1px solid rgba(99,153,255,.35);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: #93C5FD;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 22pt;
+  font-weight: 400;
+  color: #FFFFFF;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin-bottom: 10px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: #93C5FD;
+}
+
+.hero-sub {
+  font-size: 9.5pt;
+  color: #94A3B8;
+  max-width: 52ch;
+  line-height: 1.55;
+}
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.hero-stat {
+  text-align: right;
+}
+
+.hero-stat .num {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 22pt;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.hero-stat .label {
+  font-size: 7pt;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.hero-stats-row {
+  display: flex;
+  gap: 20px;
+  margin-top: 18px;
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(255,255,255,.10);
+  padding-top: 14px;
+}
+
+.hero-kpi {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.hero-kpi .k {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 15pt;
+  color: #FFFFFF;
+}
+
+.hero-kpi .d {
+  font-size: 8pt;
+  color: #94A3B8;
+}
+
+/* ── BODY ────────────────────────────────── */
+.body {
+  flex: 1;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── SECTION LABEL ─────────────────────── */
+.section-label {
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-label.blue { color: var(--blue2); }
+.section-label.teal { color: var(--teal2); }
+.section-label.navy { color: var(--navy); }
+
+/* ── TWO-COL FEATURE GRID ─────────────── */
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.feat-card {
+  border-radius: 10px;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+}
+
+.feat-card.blue-card {
+  background: var(--sky);
+  border-color: #BFDBFE;
+}
+
+.feat-card.teal-card {
+  background: var(--teal-bg);
+  border-color: #99F6E4;
+}
+
+.feat-card.white-card {
+  background: #FAFAFA;
+  border-color: var(--border);
+}
+
+.feat-icon {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.feat-icon.blue-icon { background: #DBEAFE; }
+.feat-icon.teal-icon { background: #CCFBF1; }
+.feat-icon.purple-icon { background: #EDE9FE; }
+.feat-icon.orange-icon { background: #FEF3C7; }
+
+.feat-card h3 {
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.feat-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feat-card li {
+  font-size: 8.5pt;
+  color: var(--muted);
+  padding-left: 12px;
+  position: relative;
+  margin-bottom: 4px;
+  line-height: 1.45;
+}
+
+.feat-card li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--blue2);
+  font-size: 8pt;
+}
+
+.feat-card.teal-card li::before { color: var(--teal2); }
+
+.feat-card li strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ── UNIVERSITY HIGHLIGHT BAND ─────────── */
+.uni-band {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #08112B 0%, #0D1F50 60%, #0C3A38 100%);
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.uni-band::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(13,148,136,.20);
+}
+
+.uni-band-left { position: relative; z-index: 1; }
+.uni-band-right { position: relative; z-index: 1; }
+
+.uni-band h2 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 14pt;
+  font-weight: 400;
+  color: #FFFFFF;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.uni-band h2 em { color: #5EEAD4; font-style: italic; }
+
+.uni-band p {
+  font-size: 8.5pt;
+  color: #94A3B8;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.uni-feature-list {
+  list-style: none;
+  padding: 0; margin: 0;
+}
+
+.uni-feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-bottom: 7px;
+  font-size: 8.5pt;
+  color: #E2E8F0;
+  line-height: 1.4;
+}
+
+.uni-feature-list li .dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: rgba(13,148,136,.30);
+  border: 1px solid #0D9488;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 8px;
+  color: #5EEAD4;
+}
+
+.uni-feature-list li strong { color: #FFFFFF; }
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.pill {
+  font-size: 7pt;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(13,148,136,.18);
+  border: 1px solid rgba(13,148,136,.35);
+  color: #5EEAD4;
+  letter-spacing: .02em;
+}
+
+/* ── PRICING / ROI STRIP ─────────────── */
+.roi-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.roi-card {
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.roi-card.featured {
+  background: var(--blue2);
+  border-color: var(--blue2);
+}
+
+.roi-card .roi-num {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 18pt;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.roi-card.featured .roi-num { color: #FFFFFF; }
+
+.roi-card .roi-label {
+  font-size: 8pt;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.roi-card.featured .roi-label { color: rgba(255,255,255,.80); }
+
+.roi-card .roi-sub {
+  font-size: 7.5pt;
+  color: #94A3B8;
+}
+
+.roi-card.featured .roi-sub { color: rgba(255,255,255,.60); }
+
+
+
+/* ── HOW IT WORKS STRIP ───────────────── */
+.steps-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  position: relative;
+}
+
+.step-card {
+  background: #FAFAFA;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  position: relative;
+}
+
+.step-card::after {
+  content: '›';
+  position: absolute;
+  right: -6px; top: 50%;
+  transform: translateY(-50%);
+  color: #CBD5E1;
+  font-size: 16pt;
+  z-index: 2;
+}
+
+.step-card:last-child::after { display: none; }
+
+.step-num {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 16pt;
+  color: var(--blue2);
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.step-card h4 {
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.step-card p {
+  font-size: 7.5pt;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* ── FOOTER ──────────────────────────── */
+.footer {
+  background: var(--navy);
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo {
+  width: 32px; height: 32px;
+  background: var(--blue2);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.footer-logo svg { width: 18px; height: 18px; }
+
+.footer-name {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 12pt;
+  color: #FFFFFF;
+}
+
+.footer-name span {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 7pt;
+  font-weight: 500;
+  color: #64748B;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.footer-cta {
+  text-align: right;
+}
+
+.footer-cta a {
+  display: inline-block;
+  background: var(--blue2);
+  color: #FFFFFF;
+  font-size: 8.5pt;
+  font-weight: 700;
+  padding: 7px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  letter-spacing: .02em;
+}
+
+.footer-cta .footer-note {
+  font-size: 7pt;
+  color: #475569;
+  margin-top: 5px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 7.5pt;
+  color: #475569;
+}
+
+.footer-links strong { color: #94A3B8; }
+
+/* ── DIVIDER ─────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.divider-line { flex: 1; height: 1px; background: var(--border); }
+.divider-label {
+  font-size: 7pt;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media print {
+  body { background: white; }
+  .page { margin: 0; box-shadow: none; width: 100%; }
+  @page { size: A4; margin: 0; }
+}
+</style>
+</head>
+<body>
+<article class="page">
+
+  <!-- ══════════ HERO ══════════ -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" fill="#3B82F6"/><path d="M3 5.5L4.5 7L7 3.5" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Partner-Ready Platform  ·  Student-Focused
+        </div>
+        <h1>Turn offer anxiety into<br/><em>confident negotiation.</em></h1>
+        <p class="hero-sub">OfferAdvisor gives career centers a credible, AI-powered offer literacy tool — with real market benchmarks, career path exploration, and live negotiation coaching built for the moment students need it most.</p>
+      </div>
+      <div class="hero-right">
+        <div class="hero-stat">
+          <div class="num">$20K+</div>
+          <div class="label">Avg. left on table per grad</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">70%</div>
+          <div class="label">Never negotiate first offer</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats-row">
+      <div class="hero-kpi"><span class="k">340+</span><span class="d">users in week 1</span></div>
+      <div class="hero-kpi"><span class="k">12%</span><span class="d">paid conversion</span></div>
+      <div class="hero-kpi"><span class="k">65%</span><span class="d">better negotiation outcomes</span></div>
+      <div class="hero-kpi"><span class="k">NPS 52</span><span class="d">strong PMF signal</span></div>
+      <div class="hero-kpi"><span class="k">40+</span><span class="d">countries represented</span></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ══════════ FOR STUDENTS ══════════ -->
+    <section>
+      <div class="section-label blue">For Students — Two Core Modules</div>
+      <div class="feature-grid">
+
+        <div class="feat-card blue-card">
+          <div class="feat-icon blue-icon">💰</div>
+          <h3>Offers &amp; Pay Intelligence</h3>
+          <ul>
+            <li><strong>Market benchmark</strong> — Role, location, and cohort-aware salary ranges with transparent methodology.</li>
+            <li><strong>Compare two offers</strong> — Side-by-side breakdown of total comp, employer context, and growth trajectory.</li>
+            <li><strong>Five-year snapshot</strong> — Illustrative cumulative cash projection on both tracks using consistent assumptions.</li>
+            <li><strong>Live negotiation coach</strong> — Turn benchmarks into a guided conversation with OfferAdvisor's AI coach.</li>
+          </ul>
+        </div>
+
+        <div class="feat-card blue-card">
+          <div class="feat-icon purple-icon">🧭</div>
+          <h3>Career Path Explorer</h3>
+          <ul>
+            <li><strong>Strength assessment</strong> — Short intake tied to projects, skills, and stated interests.</li>
+            <li><strong>Lateral arcs</strong> — Compare default career assumptions to AI-grounded alternative trajectories.</li>
+            <li><strong>Tradeoff coaching</strong> — Pressure-test decisions on prep time, accessibility, income ceiling, and role fit.</li>
+            <li><strong>One integrated hub</strong> — Students move from exploration to offer to negotiation without leaving the platform.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════ HOW IT WORKS ══════════ -->
+    <section>
+      <div class="section-label navy">How a Student Uses It</div>
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h4>Access via campus</h4>
+          <p>Student verifies with institutional email or enters a career-services invite code.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h4>Benchmark their offer</h4>
+          <p>Pastes offer details. Gets instant market range with cohort context and a negotiation gap.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h4>Explore career paths</h4>
+          <p>Runs the path assessment to compare their role against 2–3 grounded alternatives.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h4>Negotiate with AI coach</h4>
+          <p>Practices the salary conversation live — on camera with Alex, the AI recruiter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ FOR UNIVERSITIES ══════════ -->
+    <section>
+      <div class="uni-band">
+        <div class="uni-band-left">
+          <h2>For Universities &amp;<br/><em>Career Centers</em></h2>
+          <p>A purpose-built access layer that plugs into your existing career services workflow. No IT heavy-lifting. One email to deploy to an entire graduating cohort.</p>
+          <ul class="uni-feature-list">
+            <li>
+              <span class="dot">✓</span>
+              <span><strong>Institutional email verification</strong> — Approve campus domains in partnership. Students sign in with their .edu and access unlocks automatically.</span>
+            </li>
+            <li>
+              <span class="dot">✓</span>
+              <span><strong>Invite code distribution</strong> — Career services distributes cohort codes for students without eligible inboxes or exchange students.</span>
+            </li>
+            <li>
+              <span class="dot">✓</span>
+              <span><strong>Flexible onboarding</strong> — Students may also choose an independent path inside the same hub — no friction, no separate app.</span>
+            </li>
+            <li>
+              <span class="dot">✓</span>
+              <span><strong>Partner-controlled access</strong> — You decide who gets in, when codes expire, and which cohorts are active.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="uni-band-right">
+          <h2>Purpose-Built<br/><em>Pricing Tiers</em></h2>
+          <p>Aligned to your institution's size and how students access the platform — hub-only or full professional tooling.</p>
+          <ul class="uni-feature-list">
+            <li>
+              <span class="dot">$</span>
+              <span><strong>Small institution</strong> — From $500/year. Up to 250 verified students. Core offer benchmarking + career paths.</span>
+            </li>
+            <li>
+              <span class="dot">$</span>
+              <span><strong>Mid-size university</strong> — From $2,000/year. Up to 1,000 students. Full platform including AI negotiation coach.</span>
+            </li>
+            <li>
+              <span class="dot">$</span>
+              <span><strong>Large university</strong> — From $5,000/year. Unlimited students. White-label option + usage analytics dashboard.</span>
+            </li>
+            <li>
+              <span class="dot">✓</span>
+              <span><strong>Free pilot available</strong> — 90-day pilot for one graduating cohort. No commitment required.</span>
+            </li>
+          </ul>
+          <div class="pill-row" style="margin-top:12px;">
+            <span class="pill">Domain verification</span>
+            <span class="pill">Invite codes</span>
+            <span class="pill">Usage analytics</span>
+            <span class="pill">Free pilot</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ ROI ══════════ -->
+    <section>
+      <div class="section-label blue">Why Career Centers Choose OfferAdvisor</div>
+      <div class="roi-strip">
+        <div class="roi-card">
+          <div class="roi-num">$200K+</div>
+          <div class="roi-label">Lifetime earnings recovered</div>
+          <div class="roi-sub">Average per student who learns to negotiate their first offer effectively</div>
+        </div>
+        <div class="roi-card featured">
+          <div class="roi-num">4 min</div>
+          <div class="roi-label">Average session time</div>
+          <div class="roi-sub">Fast enough for a drop-in appointment, powerful enough to change outcomes</div>
+        </div>
+        <div class="roi-card">
+          <div class="roi-num">87%</div>
+          <div class="roi-label">Session completion rate</div>
+          <div class="roi-sub">Students finish what they start — a strong signal of perceived value</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ DISCLAIMER ══════════ -->
+    <p style="font-size:7pt;color:#94A3B8;line-height:1.5;border-top:1px dashed #E2E8F0;padding-top:10px;">
+      OfferAdvisor provides AI-assisted coaching and illustrative market context — not legal, tax, or individualized financial advice. Figures depend on user inputs and underlying models. Universities should align messaging with institutional policies before distribution. Traction metrics (340+ signups, 12% conversion, NPS 52, 65% outcome improvement) reflect week-1 launch data; individual results vary.
+    </p>
+
+  </div>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 22 L16 10 L24 22" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="10" r="2.5" fill="#93C5FD"/>
+        </svg>
+      </div>
+      <div>
+        <div class="footer-name">OfferAdvisor
+          <span>AI Salary Negotiation Coach</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <span><strong>Web:</strong> offeradvisor.ai</span>
+      <span><strong>Contact:</strong> offeradvisorai@gmail.com</span>
+      <span><strong>Pilot program:</strong> Available now · 90 days free</span>
+    </div>
+    <div class="footer-cta">
+      <a href="https://offeradvisor.ai">Start Free Pilot →</a>
+      <div class="footer-note">No commitment · No credit card · Deploy in one day</div>
+    </div>
+  </footer>
+
+</article>
+</body>
+</html>
