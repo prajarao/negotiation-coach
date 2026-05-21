@@ -106,7 +106,7 @@ export default async function handler(req, res) {
           existingPublicMetadata: prevMeta,
         });
         if (applied) {
-          welcomePlan = "pro";
+          welcomePlan = "marketing_intern";
           console.log(
             `Marketing intern Pro granted on signup — ${userId} (${email})`
           );

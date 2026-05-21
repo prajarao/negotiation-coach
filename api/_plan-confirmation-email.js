@@ -42,10 +42,20 @@ const planDetails = {
     ],
     price: "$49",
   },
+  /** Invite-only Clerk flow — not Stripe; Clerk webhook sends plan identifier `marketing_intern` */
+  marketing_intern: {
+    name: "Marketing intern — full workspace",
+    features: [
+      "Full OfferAdvisor access (same tooling as Offer in Hand + BRIDGE for Students) for demos and screenshots",
+      "Coach, benchmarks, counter-offer calculator, templates, playbook, mock interview, Students hub — use what fits your storyline",
+      "For OfferAdvisor‑approved marketing, education, and social content only — not personal job search unless your program says otherwise",
+    ],
+    price: "Program access · not for sale",
+  },
 };
 
 /**
- * @param {{ userEmail: string, userName?: string|null, plan: string, checkoutSessionId?: string|null }} payload
+ * @param {{ userEmail: string, userName?: string|null, plan: string, checkoutSessionId?: string|null }} payload  plan may include `marketing_intern` for interns
  * @returns {Promise<{ ok: true, messageId: string } | { ok: false, status: number, error: string }>}
  */
 export async function sendPlanConfirmationEmail(payload) {
@@ -58,12 +68,54 @@ export async function sendPlanConfirmationEmail(payload) {
     return { ok: false, status: 400, error: "Missing email or plan" };
   }
 
+  const isMarketingInternWelcome = plan === "marketing_intern";
   const planInfo = planDetails[plan] || planDetails.free;
   const resend = new Resend(process.env.RESEND_API_KEY);
 
   const featureList = planInfo.features
     .map((f) => `<li style="margin-bottom: 8px; color: #333;">${f}</li>`)
     .join("");
+
+  const greetingName = userName ? String(userName).split(" ")[0] : "there";
+
+  /** Paid Stripe tier vs marketing intern vs generic */
+  const leadParagraphs = isMarketingInternWelcome
+    ? `
+              <p>Thanks for signing up.</p>
+              <p>You now have <strong>full access to OfferAdvisor</strong> so your team can create marketing and social content grounded in how the product really works.</p>
+              <p>Use this workspace for OfferAdvisor‑approved demos, screenshots, walkthrough posts, school/campus collaborations, or other collateral we’ve asked you to highlight — please don’t treat it like a consumer subscription for unrelated personal use unless we’ve cleared that separately.</p>
+            `
+    : `
+              <p>Thanks for upgrading! Your payment was successful and your plan is now active.</p>
+            `;
+
+  const afterPlanHint = isMarketingInternWelcome
+    ? `<p style="color: #666;">When in doubt about tone, claims you can make, or what to ship publicly, ping us — we’d rather revise a draft once than unwind the wrong takeaway.</p>`
+    : `
+              <p style="color: #666;">
+                You're all set to start negotiating with confidence. Use the AI coach to practice, calculate counter-offers, and track your outcomes.
+              </p>
+            `;
+
+  const ctaLabel = isMarketingInternWelcome ? "Open OfferAdvisor →" : "Start Your First Session →";
+
+  const nextStepsOl = isMarketingInternWelcome
+    ? `
+              <ol style="color: #666; padding-left: 20px;">
+                <li style="margin-bottom: 10px;"><strong>Sign in at offeradvisor.ai</strong> and confirm you can reach every tab — especially BRIDGE if you’ll feature students &amp; campus flows</li>
+                <li style="margin-bottom: 10px;"><strong>Capture real flows</strong> (Coach, benchmarks, calculator, templates) rather than mocking UI — reviewers trust authentic pixels</li>
+                <li style="margin-bottom: 10px;"><strong>Draft captions or threads</strong> next to screenshots so marketing and product can sanity-check wording fast</li>
+                <li><strong>Questions or edge cases?</strong> Email support@offeradvisor.ai — we’re happy to help before you publish</li>
+              </ol>
+            `
+    : `
+              <ol style="color: #666; padding-left: 20px;">
+                <li style="margin-bottom: 10px;"><strong>Open the app</strong> and explore the Coach tab to practice your negotiation pitch</li>
+                <li style="margin-bottom: 10px;"><strong>Check salary benchmarks</strong> for your role & location</li>
+                <li style="margin-bottom: 10px;"><strong>Calculate your counter-offer</strong> with the 4-year projection tool</li>
+                <li><strong>Track outcomes</strong> to measure your success</li>
+              </ol>
+            `;
 
   const html = `
       <!DOCTYPE html>
@@ -181,10 +233,10 @@ export async function sendPlanConfirmationEmail(payload) {
             
             <div class="content">
               <div class="greeting">
-                Hi ${userName ? String(userName).split(" ")[0] : "there"},
+                Hi ${greetingName},
               </div>
-              
-              <p>Thanks for upgrading! Your payment was successful and your plan is now active.</p>
+
+              ${leadParagraphs}
               
               <div class="plan-box">
                 <div class="plan-name">${planInfo.name}</div>
@@ -194,23 +246,16 @@ export async function sendPlanConfirmationEmail(payload) {
                 </ul>
               </div>
               
-              <p style="color: #666;">
-                You're all set to start negotiating with confidence. Use the AI coach to practice, calculate counter-offers, and track your outcomes.
-              </p>
+              ${afterPlanHint}
               
               <a href="https://offeradvisor.ai/dashboard" class="cta-button">
-                Start Your First Session →
+                ${ctaLabel}
               </a>
               
               <div class="divider"></div>
               
               <h3 style="margin-top: 30px; margin-bottom: 15px;">Next Steps:</h3>
-              <ol style="color: #666; padding-left: 20px;">
-                <li style="margin-bottom: 10px;"><strong>Open the app</strong> and explore the Coach tab to practice your negotiation pitch</li>
-                <li style="margin-bottom: 10px;"><strong>Check salary benchmarks</strong> for your role & location</li>
-                <li style="margin-bottom: 10px;"><strong>Calculate your counter-offer</strong> with the 4-year projection tool</li>
-                <li><strong>Track outcomes</strong> to measure your success</li>
-              </ol>
+              ${nextStepsOl}
               
               <p style="color: #999; font-size: 14px; margin-top: 20px;">
                 Questions? Email us at support@offeradvisor.ai
@@ -232,7 +277,9 @@ export async function sendPlanConfirmationEmail(payload) {
     const result = await resend.emails.send({
       from: "OfferAdvisor <noreply@offeradvisor.ai>",
       to: userEmail,
-      subject: `Welcome to ${planInfo.name}! 🎉`,
+      subject: isMarketingInternWelcome
+        ? "Welcome aboard — OfferAdvisor marketing workspace"
+        : `Welcome to ${planInfo.name}! 🎉`,
       html,
       replyTo: "support@offeradvisor.ai",
     });
