@@ -25,7 +25,8 @@ const PLAN_FEATURES = {
   sprint: ["coach", "benchmark", "calculate", "practice", "logwin", "salary"],
   /** Student hub SKU — Students tab in UI; coach API allowed so ChatStrip on Students works (Share offer tab stays gated in App.jsx). */
   student_plus: ["student", "coach", "salary", "student_paths"],
-  pro: ["coach", "benchmark", "calculate", "practice", "logwin", "templates", "playbook", "history", "alex", "salary"],
+  /** Pro SKU: UI hides BRIDGE for standard contracts; interns use `marketingInternPro`. API allows `student_paths` so BRIDGE callers work. */
+  pro: ["coach", "benchmark", "calculate", "practice", "logwin", "templates", "playbook", "history", "alex", "salary", "student_paths"],
 };
 
 // Usage limits per plan (enforce server-side only here).

@@ -179,7 +179,9 @@ const PLANS = {
 };
 
 // Features each plan can access (tab ids). Pathway guardrails:
-// — Student Plus → Students hub only · Sprint/Pro → professional tools only (no Students tab). Free keeps both for exploration.
+// — Student Plus → Students hub only · Sprint/Pro → professional tools only (no Students tab).
+// — Marketing interns (`publicMetadata.marketingInternPro` + Pro): Pro tools plus BRIDGE; see pathwayTabBlocked / canAccess.
+// Free keeps both for exploration.
 const PLAN_FEATURES = {
   free:   ["coach", "career_blueprint", "student"],
   sprint: ["coach", "career_blueprint", "benchmark", "calculate", "practice", "logwin"],
@@ -198,16 +200,19 @@ function isStudentPaidPlan(plan) {
 }
 
 /** Tab locked because plan type doesn't include this surface (not a generic upgrade gap). */
-function pathwayTabBlocked(plan, tabId) {
+function pathwayTabBlocked(plan, tabId, proPlusBridgeIntern = false) {
   if (!plan || plan === "free") return false;
-  if (isProfessionalPaidPlan(plan) && tabId === "student") return true;
+  if (isProfessionalPaidPlan(plan) && tabId === "student" && !proPlusBridgeIntern) return true;
   if (isStudentPaidPlan(plan) && tabId !== "student" && tabId !== "career_blueprint") return true;
   return false;
 }
 
-// Check if a plan can access a given tab
-const canAccess = (plan, tabId) => {
+// Check if a plan can access a given tab (`proPlusBridgeIntern`: marketing intern entitlement — BRIDGE + Pro)
+const canAccess = (plan, tabId, proPlusBridgeIntern = false) => {
   const allowed = PLAN_FEATURES[plan] || PLAN_FEATURES.free;
+  if (proPlusBridgeIntern && plan === "pro") {
+    return allowed.includes(tabId) || tabId === "student";
+  }
   return allowed.includes(tabId);
 };
 
@@ -380,6 +385,9 @@ export default function OfferAdvisor() {
   const [showAdminBar, setShowAdminBar] = useState(() => !!localStorage.getItem("oa_admin_plan"));
 
   const userPlan = adminPlan || effectivePlan;
+  /** Clerk marketing-intern SKU: Offer in Hand (Pro) plus BRIDGE Students tab + matching APIs */
+  const proPlusMarketingInternBridge =
+    userPlan === "pro" && Boolean(user?.publicMetadata?.marketingInternPro);
   const userName = adminPlan ? "Admin" : (user?.firstName || user?.username || null);
   const accountDisplayName =
     user?.fullName?.trim()
@@ -507,7 +515,7 @@ export default function OfferAdvisor() {
   // Helper — open upgrade wall when a paid feature is attempted
   const requirePlan = (tabId, cb) => {
     if (!isSignedIn) { setAuthModal("signin"); return; }
-    if (!canAccess(userPlan, tabId)) {
+    if (!canAccess(userPlan, tabId, proPlusMarketingInternBridge)) {
       // In Step 6 this will open Stripe checkout — for now, sign-up prompt
       setAuthModal("upgrade");
       return;
@@ -523,15 +531,15 @@ export default function OfferAdvisor() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [mode, setMode] = useState("coach");
-  const canPractice = canAccess(userPlan, "practice");
+  const canPractice = canAccess(userPlan, "practice", proPlusMarketingInternBridge);
 
   useEffect(() => {
     setActiveTab((prev) => {
-      if (canAccess(userPlan, prev)) return prev;
-      const fallback = TABS.find((t) => canAccess(userPlan, t.id));
+      if (canAccess(userPlan, prev, proPlusMarketingInternBridge)) return prev;
+      const fallback = TABS.find((t) => canAccess(userPlan, t.id, proPlusMarketingInternBridge));
       return fallback?.id ?? "coach";
     });
-  }, [userPlan]);
+  }, [userPlan, proPlusMarketingInternBridge]);
 
   useEffect(() => {
     if (activeTab !== "career_blueprint") setCareerBlueprintCoachStripEnabled(false);
@@ -553,14 +561,14 @@ export default function OfferAdvisor() {
     window.history.replaceState({}, "", `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`);
     if (!known) return;
     setActiveTab((prev) => {
-      if (!canAccess(userPlan, tabId)) {
+      if (!canAccess(userPlan, tabId, proPlusMarketingInternBridge)) {
         trackLandingEvent("oa_tab_deeplink_blocked", { tab: tabId, plan: userPlan });
         return prev;
       }
       trackLandingEvent("oa_tab_deeplink", { tab: tabId });
       return tabId;
     });
-  }, [isLoaded, userPlan]);
+  }, [isLoaded, userPlan, proPlusMarketingInternBridge]);
 
   useEffect(() => {
     if (!canPractice && mode === "roleplay") setMode("coach");
@@ -776,7 +784,7 @@ export default function OfferAdvisor() {
 
   /** Students hub CTAs call this so replies are visible (Coach tab or inline transcript for Student Plus). Returns whether the assistant reply succeeded. */
   const sendCoachFromStudentHub = async (text) => {
-    if (canAccess(userPlan, "coach")) {
+    if (canAccess(userPlan, "coach", proPlusMarketingInternBridge)) {
       setActiveTab("coach");
     }
     return sendMessage(text);
@@ -1161,10 +1169,10 @@ export default function OfferAdvisor() {
 
   // ── Render tab content ────────────────────────────────────────────────────────
   const renderTabContent = () => {
-    const practiceUnlocked = canAccess(userPlan, "practice");
-    if (!canAccess(userPlan, activeTab)) {
+    const practiceUnlocked = canAccess(userPlan, "practice", proPlusMarketingInternBridge);
+    if (!canAccess(userPlan, activeTab, proPlusMarketingInternBridge)) {
       const tab = TABS.find((t) => t.id === activeTab);
-      const pathway = pathwayTabBlocked(userPlan, activeTab);
+      const pathway = pathwayTabBlocked(userPlan, activeTab, proPlusMarketingInternBridge);
 
       let title = tab?.label || "Premium feature";
       let description = "";
@@ -1566,7 +1574,7 @@ export default function OfferAdvisor() {
                 onDiscussWithCoach={sendCoachFromStudentHub}
               />
             </div>
-            {!canAccess(userPlan, "coach") && (messages.some((m) => m.role === "user") || loading) ? (
+            {!canAccess(userPlan, "coach", proPlusMarketingInternBridge) && (messages.some((m) => m.role === "user") || loading) ? (
               <div
                 style={{
                   flexShrink: 0,
@@ -1689,7 +1697,7 @@ export default function OfferAdvisor() {
 
               {counterResult && !calcLoading && (
                 <>
-                  {!isSignedIn || !canAccess(userPlan, "calculate") ? (
+                  {!isSignedIn || !canAccess(userPlan, "calculate", proPlusMarketingInternBridge) ? (
                     // Show paywall for non-signed-in or free plan users
                     <PaywallModal />
                   ) : null}
@@ -3092,13 +3100,13 @@ export default function OfferAdvisor() {
       {/* Tab nav */}
       <div style={{ background: T.headerBg, borderBottom: `1px solid ${T.border}`, display: "flex", padding: `0 ${OA_PAGE_PAD_X}`, overflowX: "auto", flexShrink: 0 }}>
         {TABS.map((tab) => {
-          const locked = !canAccess(userPlan, tab.id);
+          const locked = !canAccess(userPlan, tab.id, proPlusMarketingInternBridge);
           const isActive = activeTab === tab.id;
           return (
             <button key={tab.id}
               onClick={() => {
                 if (locked) {
-                  if (isSignedIn && pathwayTabBlocked(userPlan, tab.id)) {
+                  if (isSignedIn && pathwayTabBlocked(userPlan, tab.id, proPlusMarketingInternBridge)) {
                     const suggestTab = userPlan === "student_plus" ? "student" : "coach";
                     const title = suggestTab === "student" ? `${BRIDGE_TAB_LABEL} only` : "Professional tools";
                     const body =
@@ -3116,7 +3124,7 @@ export default function OfferAdvisor() {
               }}
               title={
                 locked
-                  ? pathwayTabBlocked(userPlan, tab.id)
+                  ? pathwayTabBlocked(userPlan, tab.id, proPlusMarketingInternBridge)
                     ? "Not part of your plan path"
                     : `Upgrade to access ${tab.label}`
                   : tab.desc

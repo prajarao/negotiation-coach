@@ -1,5 +1,7 @@
 /**
- * Full Pro access for marketing interns — allowlisted work emails only (no Stripe).
+ * Full Offer in Hand (Pro) access plus BRIDGE Students tab for marketing interns — allowlisted
+ * work emails only (no Stripe). UI treats `marketingInternPro` + `plan: pro` as Pro + BRIDGE;
+ * API plan gate grants `student_paths` to all Pro users so BRIDGE endpoints work reliably.
  *
  * Env:
  *   MARKETING_INTERN_PRO_EMAILS — comma-separated emails (case-insensitive).
