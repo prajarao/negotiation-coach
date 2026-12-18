@@ -1,5 +1,6 @@
 import { requirePlan } from "./_plan-gate.js";
 import { supabase } from "./_supabase.js";
+import { GROQ_CHAT_MODEL } from "./_groq-model.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -34,7 +35,7 @@ export default async function handler(req, res) {
           Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
         },
         body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
+          model: GROQ_CHAT_MODEL,
           max_tokens: 1000,
           temperature: 0.7,
           messages: [

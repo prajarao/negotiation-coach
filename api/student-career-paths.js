@@ -3,8 +3,7 @@
  * Evidence-grounded lateral career trajectories for students (requires student_paths plan gate).
  */
 import { requirePlan } from "./_plan-gate.js";
-
-const MODEL = "llama-3.3-70b-versatile";
+import { GROQ_CHAT_MODEL as MODEL } from "./_groq-model.js";
 
 /**
  * @param {unknown} obj

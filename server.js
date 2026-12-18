@@ -13,6 +13,7 @@ import {
   buildFallbackEntryLevelSystemAugmentation,
   groqAdjustBlsToEntryPercentiles,
 } from "./api/_salary-cohort.js";
+import { GROQ_CHAT_MODEL } from "./api/_groq-model.js";
 
 // `.env` is loaded in `api/_supabase.js` (imported before this file runs; `dotenv.config({ quiet: true })`).
 
@@ -44,7 +45,7 @@ app.post("/api/chat", async (req, res) => {
           Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
         },
         body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
+          model: GROQ_CHAT_MODEL,
           max_tokens: 1000,
           temperature: 0.7,
           messages: [{ role: "system", content: system }, ...messages],
@@ -108,7 +109,7 @@ app.post("/api/salary", async (req, res) => {
             Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
           },
           body: JSON.stringify({
-            model: "llama-3.3-70b-versatile",
+            model: GROQ_CHAT_MODEL,
             max_tokens: 200,
             temperature: 0,
             messages: [
@@ -207,7 +208,7 @@ app.post("/api/salary", async (req, res) => {
               Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
             },
             body: JSON.stringify({
-              model: "llama-3.3-70b-versatile",
+              model: GROQ_CHAT_MODEL,
               max_tokens: 300,
               temperature: 0,
               messages: [
@@ -308,7 +309,7 @@ app.post("/api/salary", async (req, res) => {
             Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
           },
           body: JSON.stringify({
-            model: "llama-3.3-70b-versatile",
+            model: GROQ_CHAT_MODEL,
             max_tokens: 200,
             temperature: 0,
             messages: [
@@ -457,7 +458,7 @@ app.post("/api/salary", async (req, res) => {
                 Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
               },
               body: JSON.stringify({
-                model: "llama-3.3-70b-versatile",
+                model: GROQ_CHAT_MODEL,
                 max_tokens: 300,
                 temperature: 0,
                 messages: [

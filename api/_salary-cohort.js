@@ -1,6 +1,7 @@
 /**
  * Career cohort parsing and prompt fragments for /api/salary (students / entry-level).
  */
+import { GROQ_CHAT_MODEL } from "./_groq-model.js";
 
 const ALLOWED_STAGES = ["intern", "new_grad", "early_career"];
 
@@ -128,7 +129,7 @@ Rules: p25 <= median <= p75; values must be plausible for THIS cohort (internshi
         Authorization: `Bearer ${groqApiKey}`,
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: GROQ_CHAT_MODEL,
         max_tokens: 350,
         temperature: 0,
         messages: [

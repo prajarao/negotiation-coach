@@ -767,14 +767,22 @@ export default function OfferAdvisor() {
           setAuthModal("upgrade");
           return false;
         }
-        throw new Error(`HTTP ${response.status}`);
+        const apiErr =
+          typeof errBody.error === "string" && errBody.error.trim()
+            ? errBody.error.trim()
+            : null;
+        throw new Error(apiErr || `HTTP ${response.status}`);
       }
       const data = await response.json();
       const reply = data.content?.[0]?.text || "Something went wrong. Please try again.";
       setMessages([...newMessages, { role: "assistant", content: reply }]);
       succeeded = true;
     } catch (e) {
-      setMessages([...newMessages, { role: "assistant", content: "Something went wrong. Please try again." }]);
+      const detail =
+        e instanceof Error && e.message && !/^HTTP \d+/.test(e.message)
+          ? e.message
+          : "Something went wrong. Please try again.";
+      setMessages([...newMessages, { role: "assistant", content: detail }]);
     } finally {
       setLoading(false);
       if (activeTab === "coach") inputRef.current?.focus();

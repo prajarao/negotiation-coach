@@ -1,5 +1,6 @@
 import { requirePlan } from "./_plan-gate.js";
 import { supabase } from "./_supabase.js";
+import { GROQ_CHAT_MODEL } from "./_groq-model.js";
 import {
   normalizeCareerStage,
   normalizeExperienceYears,
@@ -120,7 +121,7 @@ export default async function handler(req, res) {
           Authorization: `Bearer ${groqKey}`,
         },
         body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
+          model: GROQ_CHAT_MODEL,
           max_tokens: 200,
           temperature: 0,
           messages: [
@@ -262,7 +263,7 @@ export default async function handler(req, res) {
           Authorization: `Bearer ${groqKey}`,
         },
         body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
+          model: GROQ_CHAT_MODEL,
           max_tokens: 400,
           temperature: 0,
           messages: [
